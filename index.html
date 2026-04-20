@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Arfan's Portfolio - Software Engineer & AI Builder based in Dhaka, Bangladesh">
+    <title>Arfan | Software Engineer &amp; AI Builder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --tw-color-primary: #00f7ff;
+        }
+        
+        * {
+            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 150ms;
+        }
+        
+        .tailwind-ready .hero-bg {
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #00f7ff;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #00f7ff, #ff00cc);
+            bottom: -8px;
+            left: 0;
+        }
+        
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgb(0 247 255 / 0.2);
+        }
+        
+        .skill-bar {
+            height: 8px;
+            background: #27272a;
+            border-radius: 9999px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(to right, #00f7ff, #ff00cc);
+            border-radius: 9999px;
+            animation: skillFill 1.5s ease-in-out forwards;
+        }
+        
+        .terminal {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #18181b;
+            border: 1px solid #00f7ff;
+            box-shadow: 0 0 20px rgba(0, 247, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="tailwind-ready bg-zinc-950 text-white font-['Inter'] overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="bg-zinc-950 border-b border-zinc-800 sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-2">
+                    <div class="w-8 h-8 rounded-2xl bg-gradient-to-br from-cyan-400 to-pink-500 flex items-center justify-center text-xl font-bold text-black">A</div>
+                    <span class="text-2xl font-semibold tracking-tighter font-['Space_Grotesk']">Arfan</span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#about" onclick="smoothScrollTo('about')" class="nav-link text-zinc-300 hover:text-white">About</a>
+                    <a href="#skills" onclick="smoothScrollTo('skills')" class="nav-link text-zinc-300 hover:text-white">Skills</a>
+                    <a href="#projects" onclick="smoothScrollTo('projects')" class="nav-link text-zinc-300 hover:text-white">Projects</a>
+                    <a href="#experience" onclick="smoothScrollTo('experience')" class="nav-link text-zinc-300 hover:text-white">Experience</a>
+                    <a href="#contact" onclick="smoothScrollTo('contact')" class="nav-link text-zinc-300 hover:text-white">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-x-4">
+                    <!-- Social Icons -->
+                    <a href="https://github.com" target="_blank" class="w-9 h-9 flex items-center justify-center rounded-2xl hover:bg-zinc-900 text-zinc-400 hover:text-cyan-400">
+                        <i class="fa-brands fa-github text-xl"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" class="w-9 h-9 flex items-center justify-center rounded-2xl hover:bg-zinc-900 text-zinc-400 hover:text-cyan-400">
+                        <i class="fa-brands fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="https://x.com" target="_blank" class="w-9 h-9 flex items-center justify-center rounded-2xl hover:bg-zinc-900 text-zinc-400 hover:text-cyan-400">
+                        <i class="fa-brands fa-x-twitter text-xl"></i>
+                    </a>
+                    
+                    <!-- CV Button -->
+                    <button onclick="downloadCV()" 
+                            class="px-6 py-2.5 bg-white text-black font-semibold rounded-3xl flex items-center gap-x-2 hover:shadow-[0_0_15px_-3px] hover:shadow-cyan-400">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Resume</span>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden w-11 h-11 flex items-center justify-center rounded-2xl hover:bg-zinc-900 text-2xl">
+                        <i id="mobile-icon" class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden px-8 pb-8 border-t border-zinc-800">
+                <div class="flex flex-col gap-y-4 text-sm font-medium">
+                    <a href="#about" onclick="smoothScrollTo('about');toggleMobileMenu()" class="py-3 px-4 hover:bg-zinc-900 rounded-3xl">About</a>
+                    <a href="#skills" onclick="smoothScrollTo('skills');toggleMobileMenu()" class="py-3 px-4 hover:bg-zinc-900 rounded-3xl">Skills</a>
+                    <a href="#projects" onclick="smoothScrollTo('projects');toggleMobileMenu()" class="py-3 px-4 hover:bg-zinc-900 rounded-3xl">Projects</a>
+                    <a href="#experience" onclick="smoothScrollTo('experience');toggleMobileMenu()" class="py-3 px-4 hover:bg-zinc-900 rounded-3xl">Experience</a>
+                    <a href="#contact" onclick="smoothScrollTo('contact');toggleMobileMenu()" class="py-3 px-4 hover:bg-zinc-900 rounded-3xl">Contact</a>
+                    
+                    <div class="pt-4 flex flex-col gap-y-3">
+                        <a href="https://github.com" target="_blank" class="flex items-center gap-x-3 text-zinc-400 hover:text-white">
+                            <i class="fa-brands fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" class="flex items-center gap-x-3 text-zinc-400 hover:text-white">
+                            <i class="fa-brands fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="home" class="hero-bg min-h-screen flex items-center relative bg-[radial-gradient(at_bottom_right,#18181b_0%,#09090b_50%)]">
+        <div class="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-2 gap-12 items-center h-full">
+            <!-- Left Content -->
+            <div class="pt-20 md:pt-0">
+                <div class="inline-flex items-center gap-x-2 bg-zinc-900 border border-cyan-400/30 text-cyan-400 text-sm font-medium px-5 py-2 rounded-3xl mb-6">
+                    <div class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
+                    AVAILABLE FOR FREELANCE / FULL-TIME
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-semibold tracking-tighter leading-none font-['Space_Grotesk']">
+                    Hi, I'm <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 to-pink-400">Arfan</span>
+                </h1>
+                
+                <p class="text-3xl md:text-4xl text-zinc-400 mt-3 font-light">
+                    Software Engineer &amp; AI Builder
+                </p>
+                
+                <p class="mt-6 text-xl text-zinc-300 max-w-md">
+                    Crafting intelligent systems and beautiful digital experiences from Dhaka, Bangladesh 🇧🇩
+                </p>
+                
+                <div class="flex items-center gap-x-4 mt-10">
+                    <a onclick="smoothScrollTo('projects')" 
+                       class="px-8 py-5 bg-gradient-to-r from-cyan-400 to-pink-500 hover:from-pink-500 hover:to-cyan-400 text-black font-semibold text-lg rounded-3xl flex items-center gap-x-3 shadow-lg shadow-cyan-500/30">
+                        <span>See my work</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    
+                    <a href="mailto:arfan@example.com" 
+                       class="px-8 py-5 border border-white/30 hover:border-cyan-400 rounded-3xl flex items-center gap-x-3 text-lg font-medium">
+                        <i class="fa-solid fa-envelope"></i>
+                        Get in touch
+                    </a>
+                </div>
+                
+                <!-- Trust signals -->
+                <div class="mt-16 flex items-center gap-x-8 text-sm text-zinc-400">
+                    <div class="flex -space-x-4">
+                        <div class="w-7 h-7 bg-zinc-800 border-2 border-zinc-950 rounded-2xl flex items-center justify-center text-xs">🇧🇩</div>
+                        <div class="w-7 h-7 bg-zinc-800 border-2 border-zinc-950 rounded-2xl flex items-center justify-center text-xs">🚀</div>
+                        <div class="w-7 h-7 bg-zinc-800 border-2 border-zinc-950 rounded-2xl flex items-center justify-center text-xs">🤖</div>
+                    </div>
+                    <div>
+                        <span class="font-semibold text-white">Featured in</span><br>
+                        <span class="text-xs">Bangladesh AI Summit • xAI Community</span>
+                    </div>
+                    <div class="h-8 border-l border-zinc-700"></div>
+                    <div class="flex items-center gap-x-6">
+                        <div class="flex items-center gap-x-1">
+                            <i class="fa-solid fa-code text-cyan-400"></i>
+                            <span>50+ projects</span>
+                        </div>
+                        <div class="flex items-center gap-x-1">
+                            <i class="fa-solid fa-users text-cyan-400"></i>
+                            <span>10k+ followers</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Visual -->
+            <div class="relative hidden md:flex justify-end">
+                <div class="relative">
+                    <!-- Floating terminal -->
+                    <div class="terminal w-80 rounded-3xl p-5 shadow-2xl absolute -left-12 top-12 z-10 rotate-[-8deg]">
+                        <div class="flex items-center gap-x-2 mb-4">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                        <div class="font-mono text-cyan-400 text-sm leading-relaxed">
+                            &gt; Building next-gen AI agents<br>
+                            &gt; Training LLMs on Bangladeshi data<br>
+                            &gt; Deployed to production in 42s<br>
+                            <span class="text-pink-400">&gt; Hello from Dhaka 🚀</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Main hero image / avatar -->
+                    <div class="w-96 h-96 bg-gradient-to-br from-cyan-400/10 to-pink-400/10 backdrop-blur-3xl border border-white/10 rounded-[4rem] flex items-center justify-center relative">
+                        <div class="w-72 h-72 bg-zinc-900 rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10 flex items-center justify-center">
+                            <!-- Replace with your photo URL -->
+                            <img src="https://picsum.photos/id/1015/800/800" alt="Arfan - Software Engineer" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        
+                        <!-- Floating badges -->
+                        <div class="absolute -top-6 -right-6 bg-zinc-900 text-cyan-400 text-xs font-medium px-5 py-2 rounded-3xl shadow-xl flex items-center gap-x-2 border border-cyan-400/30">
+                            <i class="fa-solid fa-rocket"></i>
+                            <span>AI Engineer</span>
+                        </div>
+                        
+                        <div class="absolute -bottom-6 -left-6 bg-zinc-900 text-pink-400 text-xs font-medium px-5 py-2 rounded-3xl shadow-xl flex items-center gap-x-2 border border-pink-400/30">
+                            <i class="fa-solid fa-globe"></i>
+                            <span>Dhaka, BD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center gap-y-1 text-zinc-400 text-xs">
+            <div>SCROLL FOR MORE</div>
+            <i class="fa-solid fa-chevron-down animate-bounce"></i>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24 border-t border-zinc-800">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5">
+                    <span class="text-cyan-400 text-sm font-medium tracking-[2px]">01 / ABOUT ME</span>
+                    <h2 class="section-header text-5xl font-semibold tracking-tighter mt-3">Turning ideas into intelligent systems</h2>
+                    <p class="mt-8 text-zinc-300 leading-relaxed text-lg">
+                        I'm a passionate software engineer and AI builder based in Dhaka, Bangladesh. 
+                        With over 4 years of experience, I specialize in building scalable web applications, training custom AI models, 
+                        and creating delightful user experiences that matter.
+                    </p>
+                    <p class="mt-6 text-zinc-300 leading-relaxed text-lg">
+                        When I'm not coding, you'll find me exploring the latest in generative AI, contributing to open-source projects, 
+                        or mentoring the next generation of Bangladeshi developers.
+                    </p>
+                    
+                    <div class="mt-10 flex flex-wrap gap-4">
+                        <div class="flex items-center gap-x-2 bg-zinc-900 px-6 py-4 rounded-3xl">
+                            <i class="fa-solid fa-location-dot text-cyan-400"></i>
+                            <div>
+                                <div class="text-xs text-zinc-400">CURRENT CITY</div>
+                                <div class="font-semibold">Dhaka, Bangladesh</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-x-2 bg-zinc-900 px-6 py-4 rounded-3xl">
+                            <i class="fa-solid fa-briefcase text-cyan-400"></i>
+                            <div>
+                                <div class="text-xs text-zinc-400">OPEN TO</div>
+                                <div class="font-semibold">Remote • Relocation • Freelance</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-7 bg-zinc-900/50 border border-white/10 rounded-3xl p-8 md:p-12">
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                        <div>
+                            <div class="text-cyan-400 text-6xl font-bold font-['Space_Grotesk']">42</div>
+                            <div class="uppercase text-xs tracking-widest mt-1">Projects shipped</div>
+                            <p class="text-zinc-400 text-sm mt-4">From AI chatbots to full-stack SaaS platforms.</p>
+                        </div>
+                        <div>
+                            <div class="text-cyan-400 text-6xl font-bold font-['Space_Grotesk']">12</div>
+                            <div class="uppercase text-xs tracking-widest mt-1">Countries reached</div>
+                            <p class="text-zinc-400 text-sm mt-4">My work has users across the globe.</p>
+                        </div>
+                        <div>
+                            <div class="text-cyan-400 text-6xl font-bold font-['Space_Grotesk']">∞</div>
+                            <div class="uppercase text-xs tracking-widest mt-1">Coffee consumed</div>
+                            <p class="text-zinc-400 text-sm mt-4">While debugging at 3am in Dhaka.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-24 bg-black">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <span class="text-cyan-400 text-sm font-medium tracking-[2px]">02 / SKILLS</span>
+                    <h2 class="section-header text-5xl font-semibold tracking-tighter">What I build with</h2>
+                </div>
+                <a href="#" onclick="alert('Download full skills PDF coming soon!')" class="flex items-center gap-x-2 text-sm uppercase font-medium">
+                    Full toolkit <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <!-- Skill 1 -->
+                <div class="bg-zinc-900 rounded-3xl p-6 group">
+                    <div class="flex justify-between">
+                        <i class="fa-brands fa-python text-4xl text-yellow-400"></i>
+                        <span class="text-4xl font-bold text-zinc-700 group-hover:text-white">95%</span>
+                    </div>
+                    <h4 class="mt-8 font-semibold text-lg">Python &amp; AI/ML</h4>
+                    <p class="text-sm text-zinc-400">LangChain, PyTorch, Hugging Face, custom agents</p>
+                    <div class="skill-bar mt-6">
+                        <div class="skill-progress w-[95%]"></div>
+                    </div>
+                </div>
+                
+                <!-- Skill 2 -->
+                <div class="bg-zinc-900 rounded-3xl p-6 group">
+                    <div class="flex justify-between">
+                        <i class="fa-brands fa-react text-4xl text-cyan-400"></i>
+                        <span class="text-4xl font-bold text-zinc-700 group-hover:text-white">90%</span>
+                    </div>
+                    <h4 class="mt-8 font-semibold text-lg">React / Next.js</h4>
+                    <p class="text-sm text-zinc-400">Full-stack TypeScript web apps</p>
+                    <div class="skill-bar mt-6">
+                        <div class="skill-progress w-[90%]"></div>
+                    </div>
+                </div>
+                
+                <!-- Skill 3 -->
+                <div class="bg-zinc-900 rounded-3xl p-6 group">
+                    <div class="flex justify-between">
+                        <i class="fa-brands fa-node-js text-4xl text-green-400"></i>
+                        <span class="text-4xl font-bold text-zinc-700 group-hover:text-white">85%</span>
+                    </div>
+                    <h4 class="mt-8 font-semibold text-lg">Node.js &amp; Backend</h4>
+                    <p class="text-sm text-zinc-400">Express, FastAPI, Supabase, PostgreSQL</p>
+                    <div class="skill-bar mt-6">
+                        <div class="skill-progress w-[85%]"></div>
+                    </div>
+                </div>
+                
+                <!-- Skill 4 -->
+                <div class="bg-zinc-900 rounded-3xl p-6 group">
+                    <div class="flex justify-between">
+                        <i class="fa-brands fa-tailwindcss text-4xl text-cyan-400"></i>
+                        <span class="text-4xl font-bold text-zinc-700 group-hover:text-white">100%</span>
+                    </div>
+                    <h4 class="mt-8 font-semibold text-lg">Tailwind + UI/UX</h4>
+                    <p class="text-sm text-zinc-400">Modern, accessible interfaces</p>
+                    <div class="skill-bar mt-6">
+                        <div class="skill-progress w-[100%]"></div>
+                    </div>
+                </div>
+                
+                <!-- Skill 5 -->
+                <div class="bg-zinc-900 rounded-3xl p-6 group">
+                    <div class="flex justify-between">
+                        <i class="fa-solid fa-brain text-4xl text-purple-400"></i>
+                        <span class="text-4xl font-bold text-zinc-700 group-hover:text-white">80%</span>
+                    </div>
+                    <h4 class="mt-8 font-semibold text-lg">Generative AI</h4>
+                    <p class="text-sm text-zinc-400">LLM fine-tuning, RAG, Grok API, Llama 3</p>
+                    <div class="skill-bar mt-6">
+                        <div class="skill-progress w-[80%]"></div>
+                    </div>
+                </div>
+                
+                <!-- Skill 6 -->
+                <div class="bg-zinc-900 rounded-3xl p-6 group">
+                    <div class="flex justify-between">
+                        <i class="fa-solid fa-cloud text-4xl text-blue-400"></i>
+                        <span class="text-4xl font-bold text-zinc-700 group-hover:text-white">88%</span>
+                    </div>
+                    <h4 class="mt-8 font-semibold text-lg">Cloud &amp; DevOps</h4>
+                    <p class="text-sm text-zinc-400">AWS, Docker, Vercel, CI/CD pipelines</p>
+                    <div class="skill-bar mt-6">
+                        <div class="skill-progress w-[88%]"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-24">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <span class="text-cyan-400 text-sm font-medium tracking-[2px]">03 / SELECTED WORK</span>
+            <h2 class="section-header text-5xl font-semibold tracking-tighter mt-3">Projects that I'm proud of</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+                <!-- Project 1 -->
+                <div onclick="window.open('https://github.com','_blank')" class="project-card cursor-pointer bg-zinc-900 rounded-3xl overflow-hidden">
+                    <div class="h-56 bg-gradient-to-br from-purple-400 to-cyan-400 flex items-center justify-center">
+                        <div class="text-7xl font-bold text-black/20 font-['Space_Grotesk']">BENGALI</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs uppercase tracking-widest bg-black px-4 py-1 rounded-3xl">AI • LLM</span>
+                            <span class="text-cyan-400"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </div>
+                        <h3 class="text-2xl font-semibold mt-4">BengaliLLM — Local Bangla AI Chatbot</h3>
+                        <p class="text-zinc-400 mt-2 line-clamp-3">Fine-tuned Llama 3 on 2B Bangladeshi text corpus. Runs offline on consumer hardware. Used by 8,000+ students.</p>
+                        <div class="flex gap-x-2 mt-8 text-xs">
+                            <span class="bg-zinc-800 px-3 py-1 rounded-3xl">PyTorch</span>
+                            <span class="bg-zinc-800 px-3 py-1 rounded-3xl">Hugging Face</span>
+                            <span class="bg-zinc-800 px-3 py-1 rounded-3xl">Gradio</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div onclick="window.open('https://github.com','_blank')" class="project-card cursor-pointer bg-zinc-900 rounded-3xl overflow-hidden">
+                    <div class="h-56 bg-gradient-to-br from-pink-400 to-amber-400 flex items-center justify-center text-6xl">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs uppercase tracking-widest bg-black px-4 py-1 rounded-3xl">E-commerce • Fullstack</span>
+                            <span class="text-cyan-400"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </div>
+                        <h3 class="text-2xl font-semibold mt-4">DeshiMart — Local Marketplace</h3>
+                        <p class="text-zinc-400 mt-2 line-clamp-3">Next.js 15 + Supabase marketplace connecting artisans in Bangladesh. $120k+ GMV in first 6 months.</p>
+                        <div class="flex gap-x-2 mt-8 text-xs">
+                            <span class="bg-zinc-800 px-3 py-1 rounded-3xl">Next.js</span>
+                            <span class="bg-zinc-800 px-3 py-1 rounded-3xl">Tailwind</span>
+                            <span class="bg-zinc-800 px-3 py-1 rounded-3xl">Stripe</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div onclick="window.open('https://github.com','_blank')" class="project-card cursor-pointer bg-zinc-900 rounded-3xl overflow-hidden">
+                    <div class="h-56 bg-gradient-to-br from-cyan-400 to-emerald-400 flex items-center justify-center">
+                        <div class="text-5xl font-mono font-bold">GROK</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs uppercase tracking-widest bg-black px-4 py-1 rounded-3xl">xAI • Integration</span>
+                            <span class="text-cyan-400"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                        </div>
+                        <h3 class="text-2xl font-semibold mt-4">Grok-Powered Resume Builder</h3>
+                        <p class="text-zinc-400 mt-2 line-clamp-3">AI resume generator using Grok API. 15,000+ resumes created. Real-time feedback in Bengali + English.</p>
+                        <div class="flex gap-x-2 mt-8 text-xs">
+                            <span class="bg-zinc-800 px-3 py-1 rounded-3xl">Grok API</span>
+                            <span class="bg-zinc-800 px-3 py-1 rounded-3xl">TypeScript</span>
+                            <span class="bg-zinc-800 px-3 py-1 rounded-3xl">Vercel AI SDK</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="https://github.com" target="_blank" 
+                   class="inline-flex items-center gap-x-3 text-lg px-10 py-5 border border-white/30 rounded-3xl hover:border-cyan-400">
+                    View all 42 projects on GitHub 
+                    <i class="fa-brands fa-github text-2xl"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="py-24 bg-zinc-950 border-t border-b border-zinc-800">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <span class="text-cyan-400 text-sm font-medium tracking-[2px]">04 / JOURNEY</span>
+            <h2 class="section-header text-5xl font-semibold tracking-tighter mt-3">My experience timeline</h2>
+            
+            <div class="mt-16 space-y-12">
+                <!-- Exp 1 -->
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-3">
+                        <div class="text-sm uppercase font-medium text-zinc-400">2024 — Present</div>
+                        <div class="text-2xl font-semibold">AI Engineer @ xAI Community Bangladesh</div>
+                        <div class="text-pink-400 text-sm">Remote / Dhaka Hub</div>
+                    </div>
+                    <div class="md:col-span-9 text-zinc-300">
+                        Leading development of Grok-powered tools for Bangladeshi developers. Built 3 internal AI agents that reduced manual work by 70%.
+                    </div>
+                </div>
+                
+                <!-- Exp 2 -->
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-3">
+                        <div class="text-sm uppercase font-medium text-zinc-400">2023 — 2024</div>
+                        <div class="text-2xl font-semibold">Full Stack Engineer @ Pathao</div>
+                        <div class="text-pink-400 text-sm">Dhaka, Bangladesh</div>
+                    </div>
+                    <div class="md:col-span-9 text-zinc-300">
+                        Scaled the rider app backend to support 2 million daily rides. Implemented real-time tracking using WebSockets and Redis.
+                    </div>
+                </div>
+                
+                <!-- Exp 3 -->
+                <div class="grid md:grid-cols-12 gap-8 items-center">
+                    <div class="md:col-span-3">
+                        <div class="text-sm uppercase font-medium text-zinc-400">2022 — 2023</div>
+                        <div class="text-2xl font-semibold">Freelance AI Consultant</div>
+                        <div class="text-pink-400 text-sm">Worldwide clients</div>
+                    </div>
+                    <div class="md:col-span-9 text-zinc-300">
+                        Delivered 11 custom AI solutions including Bengali sentiment analysis and automated customer support agents.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="grid md:grid-cols-2 gap-16">
+                <div>
+                    <span class="text-cyan-400 text-sm font-medium tracking-[2px]">05 / LET'S BUILD SOMETHING</span>
+                    <h2 class="section-header text-5xl font-semibold tracking-tighter mt-3">Ready to create the future together?</h2>
+                    <p class="text-zinc-300 mt-8 text-lg">Whether it's an AI product, a new website, or a wild open-source idea — I'm just one message away.</p>
+                    
+                    <div class="mt-12 flex flex-col gap-y-6">
+                        <a href="mailto:arfan@yourdomain.com" class="flex items-center gap-x-4 group">
+                            <div class="text-4xl text-cyan-400 group-hover:scale-110"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <div class="uppercase text-xs tracking-widest">Email me</div>
+                                <div class="text-xl font-medium">arfan@yourdomain.com</div>
+                            </div>
+                        </a>
+                        <a href="https://wa.me/8801712345678" target="_blank" class="flex items-center gap-x-4 group">
+                            <div class="text-4xl text-cyan-400 group-hover:scale-110"><i class="fa-brands fa-whatsapp"></i></div>
+                            <div>
+                                <div class="uppercase text-xs tracking-widest">WhatsApp</div>
+                                <div class="text-xl font-medium">+880 1712-345678</div>
+                            </div>
+                        </a>
+                        <a href="https://calendly.com" target="_blank" class="flex items-center gap-x-4 group">
+                            <div class="text-4xl text-cyan-400 group-hover:scale-110"><i class="fa-solid fa-calendar"></i></div>
+                            <div>
+                                <div class="uppercase text-xs tracking-widest">Book a 30-min call</div>
+                                <div class="text-xl font-medium">Calendly • Free 30 mins</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="bg-zinc-900 rounded-3xl p-10">
+                    <form id="contact-form" onsubmit="handleSubmit(event)" class="space-y-8">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest mb-2">Your name</label>
+                            <input type="text" id="name" required 
+                                   class="w-full bg-white/5 border border-white/10 focus:border-cyan-400 rounded-3xl px-6 py-5 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest mb-2">Email address</label>
+                            <input type="email" id="email" required 
+                                   class="w-full bg-white/5 border border-white/10 focus:border-cyan-400 rounded-3xl px-6 py-5 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest mb-2">Message</label>
+                            <textarea id="message" rows="5" required
+                                      class="w-full bg-white/5 border border-white/10 focus:border-cyan-400 rounded-3xl px-6 py-5 outline-none resize-none"></textarea>
+                        </div>
+                        <button type="submit"
+                                class="w-full py-7 bg-gradient-to-r from-cyan-400 to-pink-500 text-black font-semibold text-xl rounded-3xl flex items-center justify-center gap-x-3 hover:brightness-110">
+                            SEND MESSAGE
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-16 border-t border-zinc-800">
+        <div class="max-w-screen-2xl mx-auto px-8 text-center">
+            <div class="flex justify-center gap-x-8 text-3xl mb-8">
+                <a href="https://github.com" class="hover:text-cyan-400"><i class="fa-brands fa-github"></i></a>
+                <a href="https://linkedin.com" class="hover:text-cyan-400"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://x.com" class="hover:text-cyan-400"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+            
+            <p class="text-zinc-400">© 2026 Arfan. Made in Dhaka with <span class="text-red-500">❤</span> and Grok.</p>
+            <p class="text-xs text-zinc-500 mt-6">This entire portfolio was built in a single HTML file using Tailwind CSS. Feel free to fork and make it your own!</p>
+            
+            <div class="mt-12 text-[10px] text-zinc-500 flex justify-center gap-x-6">
+                <a href="#" onclick="alert('Privacy policy coming soon!')">Privacy</a>
+                <a href="#" onclick="alert('Terms coming soon!')">Terms</a>
+                <span>Made for Arfan by Grok</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // TailwindCSS initialization
+        function initializeTailwind() {
+            return {
+                config(userConfig = {}) {
+                    return {
+                        content: [],
+                        theme: {
+                            extend: {
+                                fontFamily: {
+                                    sans: ['Inter', 'system_ui', 'sans-serif'],
+                                }
+                            }
+                        },
+                        plugins: [],
+                        ...userConfig,
+                    }
+                },
+                theme(userConfig = {}) {
+                    return {
+                        ...this.defaultTheme(),
+                        ...userConfig,
+                    }
+                },
+                defaultTheme() {
+                    return {
+                        extend: {},
+                    }
+                },
+            }
+        }
+        
+        // Initialize everything on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const config = initializeTailwind().config()
+            return {
+                configUserTheme: () => {
+                    return {
+                        ...config,
+                    }
+                }
+            }
+        })
+        
+        // Smooth scroll helper
+        function smoothScrollTo(section) {
+            const element = document.getElementById(section)
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' })
+            }
+        }
+        
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu')
+            const icon = document.getElementById('mobile-icon')
+            
+            if (menu.classList.contains('hidden')) {
+                menu.style.display = 'block'
+                icon.classList.replace('fa-bars', 'fa-xmark')
+            } else {
+                menu.style.display = 'none'
+                icon.classList.replace('fa-xmark', 'fa-bars')
+            }
+        }
+        
+        // Fake CV download
+        function downloadCV() {
+            const link = document.createElement('a')
+            link.href = '#' // You can replace this with a real PDF URL later
+            link.download = 'Arfan_Resume_2026.pdf'
+            document.body.appendChild(link)
+            link.click()
+            document.body.removeChild(link)
+            
+            // Show a nice toast
+            const toast = document.createElement('div')
+            toast.style.cssText = 'position:fixed; bottom:24px; right:24px; background:#00f7ff; color:#000; padding:16px 24px; border-radius:9999px; font-weight:600; box-shadow:0 10px 15px -3px rgb(0 247 255);'
+            toast.innerHTML = '✅ Resume downloaded! (Customize this link with your real CV)'
+            document.body.appendChild(toast)
+            
+            setTimeout(() => {
+                toast.style.transition = 'all 0.3s'
+                toast.style.opacity = '0'
+                setTimeout(() => toast.remove(), 300)
+            }, 3200)
+        }
+        
+        // Contact form handler (demo only)
+        function handleSubmit(e) {
+            e.preventDefault()
+            
+            const form = document.getElementById('contact-form')
+            const btn = form.querySelector('button')
+            const originalText = btn.innerHTML
+            
+            btn.innerHTML = `
+                <svg class="animate-spin h-5 w-5 mr-3 text-black" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+                SENDING...
+            `
+            // Simulate network delay
+            setTimeout(() => {
+                btn.innerHTML = '✅ MESSAGE SENT!'
+                btn.style.background = 'linear-gradient(to right, #22c55e, #86efac)'
+                
+                setTimeout(() => {
+                    form.reset()
+                    btn.innerHTML = originalText
+                    btn.style.background = ''
+                    
+                    const success = document.createElement('div')
+                    success.className = 'fixed bottom-8 left-1/2 -translate-x-1/2 bg-emerald-400 text-black px-8 py-4 rounded-3xl font-medium shadow-2xl'
+                    success.innerHTML = '🎉 Thank you! I\'ll reply within 24 hours.'
+                    document.body.appendChild(success)
+                    
+                    setTimeout(() => success.remove(), 4500)
+                }, 1800)
+            }, 2200)
+            
+            return false
+        }
+        
+        console.log('%c✅ Arfan Portfolio ready! Built live by Grok.', 'background:#00f7ff;color:#000;font-weight:bold;padding:2px 6px;border-radius:4px')
+    </script>
+</body>
+</html>
